@@ -1,5 +1,6 @@
 const DepartmentModel = require("../models/departmentModel");
 
+// GET
 class DepartmentController {
   static async getDepartment(req, res) {
     try {
@@ -17,12 +18,29 @@ class DepartmentController {
       });
     }
   }
+
+  // POST
   static async createDepartment(req, res) {
     try {
-      const { DeptCode, Description } = req.body;
+      const {
+        DeptCode,
+        DeptName,
+        Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        HeadLecturerID,
+      } = req.body;
       const newDepartment = await DepartmentModel.createDepartment(
         DeptCode,
+        DeptName,
         Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        HeadLecturerID,
       );
       res.status(201).json({
         success: true,
@@ -37,6 +55,7 @@ class DepartmentController {
       });
     }
   }
+
   static async updateDepartment(req, res) {
     try {
       const { id } = req.params;

@@ -16,13 +16,41 @@ class DepartmentModel {
   }
 
   // Create a new Department
-  static async createDepartment(DeptCode, Description) {
+  static async createDepartment(
+    DeptCode,
+    DeptName,
+    Description,
+    Building,
+    Email,
+    Status,
+    FacultyID,
+    HeadLecturerID,
+  ) {
     const [result] = await db.query(
-      "INSERT INTO department (DeptCode,Description) VALUES (?, ?)",
-      [DeptCode, Description],
+      "INSERT INTO department (DeptCode, DeptName, Description, Building, Email, Status, FacultyID, HeadLecturerID) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [
+        DeptCode,
+        DeptName,
+        Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        HeadLecturerID ?? null,
+      ],
     );
-    // Return the new category
-    return { id: result.insertId, DeptCode, Description };
+    // Return the new department
+    return {
+      DepartmentID: result.insertId,
+      DeptCode,
+      DeptName,
+      Description,
+      Building,
+      Email,
+      Status,
+      FacultyID,
+      HeadLecturerID,
+    };
   }
 
   //Update an existing department by ID
