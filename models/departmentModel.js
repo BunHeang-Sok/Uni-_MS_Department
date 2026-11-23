@@ -67,7 +67,6 @@ class DepartmentModel {
   ) {
     const [result] = await db.query(
       "UPDATE department SET  DeptCode = ?, DeptName = ?,  Description = ? , Building = ?, Email = ?, Status = ?, FacultyID = ?, HeadLecturerID = ?  WHERE DepartmentID = ?",
-
       [
         DeptCode,
         DeptName,
@@ -89,7 +88,7 @@ class DepartmentModel {
       "DELETE FROM department WHERE DepartmentID = ?",
       [id],
     );
-    return result.affecttedRows > 0; // true if delete, flash if not
+    return result.affectedRows > 0; // true if delete, false if not
   }
 }
 

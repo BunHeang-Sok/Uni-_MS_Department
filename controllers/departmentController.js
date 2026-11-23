@@ -2,7 +2,6 @@ const DepartmentModel = require("../models/departmentModel");
 
 // GET
 class DepartmentController {
-  // GET
   static async getDepartment(req, res) {
     try {
       const department = await DepartmentModel.getAllDepartments();
@@ -115,10 +114,9 @@ class DepartmentController {
     }
   }
 
-  // fix later
+  // DELETE
   static async deleteDepartment(req, res) {
     try {
-      // maybe error id
       const { id } = req.params;
       const result = await DepartmentModel.deleteDepartment(id);
       res.status(200).json({
