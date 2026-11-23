@@ -7,10 +7,10 @@ class DepartmentModel {
   }
 
   // Get a single Departments by id.
-  static async getDepartmentById(departmentId) {
+  static async getDepartmentById(DepartmentID) {
     const [rows] = await db.query(
-      "SELECT * FROM department WHERE id = DepartmentID",
-      [departmentId],
+      "SELECT * FROM department WHERE DepartmentID = ?",
+      [DepartmentID],
     );
     return rows[0] || null;
   }
@@ -54,12 +54,33 @@ class DepartmentModel {
   }
 
   //Update an existing department by ID
-  static async updateDepartment(id, DeptCode, Description) {
-    const [reslut] = await db.query(
-      "UPDATE department SET  DeptCode = ?, Description = ? , WHERE id = ?",
-      [DeptCode, Description, id],
+  static async updateDepartment(
+    id,
+    DeptCode,
+    DeptName,
+    Description,
+    Building,
+    Email,
+    Status,
+    FacultyID,
+    HeadLecturerID,
+  ) {
+    const [result] = await db.query(
+      "UPDATE department SET  DeptCode = ?, DeptName = ?,  Description = ? , Building = ?, Email = ?, Status = ?, FacultyID = ?, HeadLecturerID = ?  WHERE DepartmentID = ?",
+
+      [
+        DeptCode,
+        DeptName,
+        Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        (HeadLecturerID = null),
+        id,
+      ],
     );
-    return reslut.affecttedRows > 0; // true if update, flase if not
+    return result.affectedRows > 0; // true if update, flase if not
   }
 
   // Delete a department by Id

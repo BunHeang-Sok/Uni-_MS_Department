@@ -2,6 +2,7 @@ const DepartmentModel = require("../models/departmentModel");
 
 // GET
 class DepartmentController {
+  // GET
   static async getDepartment(req, res) {
     try {
       const department = await DepartmentModel.getAllDepartments();
@@ -14,6 +15,25 @@ class DepartmentController {
       res.status(500).json({
         success: false,
         message: "Error fetched department",
+        error: error.message,
+      });
+    }
+  }
+
+  // GET BY DEPARTMENTID
+  static async getDepartmentById(req, res) {
+    try {
+      const { id } = req.params;
+      const department = await DepartmentModel.getDepartmentById(id);
+      res.status(200).json({
+        success: true,
+        message: "Department fetched successfully",
+        data: department,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Error fetching department",
         error: error.message,
       });
     }
@@ -56,14 +76,30 @@ class DepartmentController {
     }
   }
 
+  // PUT
   static async updateDepartment(req, res) {
     try {
       const { id } = req.params;
-      const { DeptCode, Description } = req.body;
+      const {
+        DeptCode,
+        DeptName,
+        Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        HeadLecturerID,
+      } = req.body;
       const updateDepartment = await DepartmentModel.updateDepartment(
         id,
         DeptCode,
+        DeptName,
         Description,
+        Building,
+        Email,
+        Status,
+        FacultyID,
+        HeadLecturerID,
       );
       res.status(200).json({
         success: true,
@@ -78,6 +114,8 @@ class DepartmentController {
       });
     }
   }
+
+  // fix later
   static async deleteDepartment(req, res) {
     try {
       // maybe error id
