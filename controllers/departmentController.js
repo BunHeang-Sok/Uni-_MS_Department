@@ -1,7 +1,7 @@
 const DepartmentModel = require("../models/departmentModel");
 
-// GET
 class DepartmentController {
+  // GET
   static async getDepartment(req, res) {
     try {
       const department = await DepartmentModel.getAllDepartments();
@@ -24,6 +24,14 @@ class DepartmentController {
     try {
       const { id } = req.params;
       const department = await DepartmentModel.getDepartmentById(id);
+
+      if (!department) {
+        return res.status(404).json({
+          success: false,
+          message: "Department not found",
+        });
+      }
+
       res.status(200).json({
         success: true,
         message: "Department fetched successfully",
@@ -133,5 +141,4 @@ class DepartmentController {
     }
   }
 }
-
 module.exports = DepartmentController;
